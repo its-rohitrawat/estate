@@ -8,6 +8,10 @@
   --color-bone-2: #cfc9bd;
   --color-bronze: #c2a36b;
   --color-bronze-2: #8d7342;
+  /* the sheets: warm paper and near-black ink */
+  --color-paper: #ece6da;
+  --color-paper-2: #e2dbcd;
+  --color-ink-warm: #23211f;
 
   --font-display: var(--font-display), ui-serif, Georgia, serif;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
@@ -43,9 +47,9 @@ body {
 
 .display {
   font-family: var(--font-display);
-  font-weight: 300;
-  letter-spacing: -0.015em;
-  line-height: 0.98;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
 }
 
 .eyebrow {

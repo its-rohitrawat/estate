@@ -11,7 +11,38 @@ function rnd(seed: number) {
   return x - Math.floor(x);
 }
 
-const FRONDS = 9;
+const FRONDS = 14;
+
+/**
+ * One palm frond along +Y, 0 to 1: a blade folded into a shallow V along its
+ * rib, widest a third of the way out, arching outward and down toward the tip
+ * (local +X becomes outward-and-down once the frond is tilted). Instance
+ * scaling (0.2 L, L, 0.2 L) sizes it.
+ */
+function frondGeometry() {
+  const SEG = 10;
+  const pos: number[] = [];
+  const idx: number[] = [];
+  for (let i = 0; i <= SEG; i++) {
+    const t = i / SEG;
+    const w = 0.62 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 0.75) * (1 - t * 0.35);
+    const bend = 2.2 * t * t; // in the scaled-down X, so ~0.45 L at the tip
+    const fold = w * 0.35; // edges sit a little below the rib
+    pos.push(bend, t, 0); // rib
+    pos.push(bend + fold, t, -w); // one edge
+    pos.push(bend + fold, t, w); // the other
+  }
+  for (let i = 0; i < SEG; i++) {
+    const a = i * 3, b = (i + 1) * 3;
+    idx.push(a, b, a + 1, a + 1, b, b + 1); // one half
+    idx.push(a, a + 2, b, a + 2, b + 2, b); // the other
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
 
 /**
  * Palms along the drives and around the site edge, as the aerial render has
@@ -92,7 +123,7 @@ export default function Planting({ lit }: { lit: boolean }) {
         fm.compose(v.set(0, 0, 0), q, new THREE.Vector3(L * 0.2, L, L * 0.2));
         fm.premultiply(ry);
         fm.premultiply(
-          new THREE.Matrix4().makeTranslation(s.x, s.h - 0.25, s.z),
+          new THREE.Matrix4().makeTranslation(s.x, s.h - 0.1, s.z),
         );
         frondM.push(fm);
       }
@@ -104,6 +135,8 @@ export default function Planting({ lit }: { lit: boolean }) {
 
   const trunkRef = useRef<THREE.InstancedMesh>(null);
   const frondRef = useRef<THREE.InstancedMesh>(null);
+  const frondGeo = useMemo(() => frondGeometry(), []);
+  useEffect(() => () => frondGeo.dispose(), [frondGeo]);
 
   useEffect(() => {
     const t = trunkRef.current;
@@ -137,15 +170,15 @@ export default function Planting({ lit }: { lit: boolean }) {
 
       <instancedMesh
         ref={frondRef}
-        args={[undefined, undefined, fronds.length]}
+        args={[frondGeo, undefined, fronds.length]}
         castShadow
       >
-        <coneGeometry args={[0.55, 1, 5, 1]} />
+        {/* date palm green under Gurugram dust; both faces, as a leaf has */}
         <meshStandardMaterial
-          color={lit ? "#386b39" : "#22322a"}
-          roughness={0.85}
+          color={lit ? "#4c6236" : "#22322a"}
+          roughness={0.75}
           metalness={0}
-          flatShading
+          side={THREE.DoubleSide}
         />
       </instancedMesh>
     </group>

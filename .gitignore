@@ -33,6 +33,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -44,3 +45,18 @@ next-env.d.ts
 
 # static build archives
 aarize-web-*.zip
+
+# raw downloads for tools/build-district.py
+/tools/.cache/
+
+# source models as supplied (622 MB OBJ among them); tools/build-models.py
+# converts what the tour uses into public/models/
+/Untitled.obj
+/22-trees_9_obj/
+/bush/
+
+# files staged for upload to other tools (renders restored from git)
+/incoming/
+
+# Python bytecode from tools/
+__pycache__/

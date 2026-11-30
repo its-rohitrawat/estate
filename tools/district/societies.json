@@ -1,0 +1,877 @@
+{
+  "_readme": "Curated inputs for tools/build-district.py. Every figure carries a source. Footprints come from OpenStreetMap where OSM maps the towers; otherwise they were traced from satellite imagery as rectangles in metres (x east, z south) around a reference coordinate, and are flagged approximate. Researched 2026-11-29.",
+  "southDrive": {
+    "name": "Aarize South Drive",
+    "pin": [
+      28.3880798,
+      77.0364929
+    ],
+    "pinNote": "Google Maps place pin, at the south-west entry. The site model itself is placed by matching the DWG to the walled compound in satellite imagery: DWG origin = 28.388655 N, 77.036867 E, north-aligned.",
+    "facts": {
+      "Format": "Commercial plotted colony (SCO)",
+      "Land": "2.10625 acres (licence 206 of 2022)",
+      "Envelope": "B + G + 4, DTCP architectural control sheet",
+      "Frontage": "60 m wide road off SPR",
+      "RERA": "RC/REP/HARERA/GGM/778/510/2024/05 (22.01.2024)",
+      "Completion (REP-II)": "31.12.2026"
+    },
+    "sources": [
+      {
+        "label": "aarize.in — South Drive",
+        "url": "https://www.aarize.in/commercial/south-drive/"
+      },
+      {
+        "label": "HARERA registration order",
+        "url": "https://haryanarera.gov.in/view_project/viewOrderPdf/NDY0Ng=="
+      },
+      {
+        "label": "HARERA approval",
+        "url": "https://haryanarera.gov.in/view_project/viewOrderPdf/NDY4Ng=="
+      }
+    ]
+  },
+  "connectivity": [
+    {
+      "name": "Southern Peripheral Road (SPR)",
+      "status": "existing",
+      "detail": "Operational at grade, about 1.3 km north of the site. Width quoted as 84 m in press; no official figure found. OSM does not name it; the label follows Google Maps.",
+      "sources": [
+        {
+          "label": "The Tribune",
+          "url": "https://www.tribuneindia.com/news/business/spr-transforms-into-gurugrams-goldmine-with-new-road-links"
+        }
+      ]
+    },
+    {
+      "name": "Sector 68/69 dividing road (site frontage)",
+      "status": "partial",
+      "detail": "Built for about 1.1 km in 2022; the missing section was approved on 18 Aug 2026. The developer describes the frontage as a 60 m wide road.",
+      "sources": [
+        {
+          "label": "PropNewsTime",
+          "url": "https://propnewstime.com/latestnewsstories/MzUwMDY=/haryana-clears-inr-69-crore-road-projects-to-improve-connectivity-across-gurugram-s-new-sectors"
+        },
+        {
+          "label": "aarize.in",
+          "url": "https://www.aarize.in/commercial/south-drive/"
+        }
+      ]
+    },
+    {
+      "name": "Sohna Road / Sohna Elevated Road (NH-248A)",
+      "status": "existing",
+      "detail": "Operational; elevated corridor opened in 2022.",
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sohna_Elevated_Corridor"
+        }
+      ]
+    },
+    {
+      "name": "Dwarka Expressway (NH-248BB)",
+      "status": "existing",
+      "detail": "Haryana section opened March 2024; meets NH-48 and the SPR at the Kherki Daula cloverleaf.",
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Dwarka_Expressway"
+        }
+      ]
+    },
+    {
+      "name": "NH-48 (Delhi–Gurugram Expressway)",
+      "status": "existing",
+      "detail": "Operational, west of the sector.",
+      "sources": [
+        {
+          "label": "Square Yards",
+          "url": "https://www.squareyards.com/sector-69-in-gurgaon-overview-82"
+        }
+      ]
+    },
+    {
+      "name": "Golf Course Extension Road",
+      "status": "existing",
+      "detail": "Operational, north of the SPR.",
+      "sources": [
+        {
+          "label": "aarize.in",
+          "url": "https://www.aarize.in/commercial/south-drive/"
+        }
+      ]
+    },
+    {
+      "name": "Elevated SPR, Phase 1 (Vatika Chowk – Dwarka Expressway, 4.23 km)",
+      "status": "proposed",
+      "detail": "Tender stage: bids invited 1 Oct 2026, closing 18 Nov 2026, 30-month build. Not shown as built.",
+      "sources": [
+        {
+          "label": "Swarajya",
+          "url": "https://swarajyamag.com/news-brief/gmda-invites-bids-for-rs-776-crore-elevated-southern-peripheral-road-to-ease-gurugram-traffic"
+        }
+      ]
+    },
+    {
+      "name": "Metro: Sector 56 – Pachgaon line",
+      "status": "proposed",
+      "detail": "DPR stage, not sanctioned. A Dec 2024 report lists stations at Sectors 69, 70 and 75; 2026 reports do not confirm station names. No alignment is drawn because none is published.",
+      "sources": [
+        {
+          "label": "News24 (Dec 2024)",
+          "url": "https://news24online.com/india/haryana-good-news-hmrtc-board-approves-new-36-km-metro-route-with-28-stations-in-gurugram/411028/"
+        },
+        {
+          "label": "Indian Infrastructure (Jul 2026)",
+          "url": "https://indianinfrastructure.com/2026/07/02/dpr-submitted-for-sector-56-panchgaon-metro-project-to-haryana-government/"
+        },
+        {
+          "label": "The Print (Sep 2026)",
+          "url": "https://theprint.in/india/haryana-chief-secy-reviews-sector-56-panchgaon-metro-project/3040674/"
+        }
+      ]
+    }
+  ],
+  "societies": [
+    {
+      "id": "tulip-violet",
+      "name": "Tulip Violet",
+      "developer": "Tulip Infratech",
+      "sector": "69 & 70",
+      "kind": "residential",
+      "pin": [
+        28.3924885,
+        77.0328056
+      ],
+      "compound": {
+        "osm": "r3730295"
+      },
+      "towers": {
+        "osm": "inside",
+        "minArea": 300
+      },
+      "floors": 15,
+      "floorsLabel": "G+14",
+      "ftf": 3.15,
+      "facts": {
+        "Towers": "10 in Phase 1 (OC received); portals quote 23–28 across phases",
+        "Floors": "G+14",
+        "Units": "1,380",
+        "Land": "25.44 + 7.64 acres",
+        "Status": "Phase 1 complete; Phases 2–3 due 30.12.2032",
+        "RERA": "Ph 1: RC 36 of 2018 · Ph 2–3: GGM/967/699/2025/70"
+      },
+      "notes": [
+        "OSM maps the towers as joined blocks; the massing follows those outlines."
+      ],
+      "sources": [
+        {
+          "label": "HARERA order",
+          "url": "https://haryanarera.gov.in/view_project/viewOrderPdf/NjI5OA=="
+        },
+        {
+          "label": "HARERA Ph 2–3",
+          "url": "https://haryanarera.gov.in/view_project/searchprojectDetail/3447"
+        },
+        {
+          "label": "The Tribune",
+          "url": "https://www.tribuneindia.com/news/archive/query-zone/tulip-violet-in-gurgaon-276563"
+        },
+        {
+          "label": "NoBroker",
+          "url": "https://www.nobroker.in/tulip-violet-sector-69_gurgaon-prjt-5ba00ebd714b5687a7dc8bdb"
+        }
+      ]
+    },
+    {
+      "id": "tulip-white",
+      "name": "Tulip White",
+      "developer": "Tulip Infratech",
+      "sector": "69",
+      "kind": "residential",
+      "pin": [
+        28.3966158,
+        77.0356359
+      ],
+      "compound": {
+        "osm": "r3730297"
+      },
+      "towers": {
+        "osm": "inside",
+        "minArea": 300
+      },
+      "floors": 13,
+      "floorsLabel": "13 floors",
+      "ftf": 3.15,
+      "facts": {
+        "Towers": "9 (A-1 to A-9)",
+        "Floors": "13",
+        "Units": "468",
+        "Land": "5.5 acres",
+        "Status": "Ready; possession Jun 2014"
+      },
+      "notes": [
+        "The nine towers are mapped in OSM as three joined rows."
+      ],
+      "sources": [
+        {
+          "label": "Square Yards",
+          "url": "https://www.squareyards.com/gurgaon-residential-property/tulip-white/190/project"
+        },
+        {
+          "label": "Houssed",
+          "url": "https://houssed.com/gurgaon/tulip-infratech/tulip-white-130771"
+        }
+      ]
+    },
+    {
+      "id": "tulip-yellow",
+      "name": "Tulip Yellow",
+      "developer": "Tulip Infratech",
+      "sector": "69",
+      "kind": "residential",
+      "pin": [
+        28.3936116,
+        77.0357175
+      ],
+      "compound": {
+        "osm": "w1315457333"
+      },
+      "towers": {
+        "traced": [
+          {
+            "rect": [
+              -21.5,
+              16,
+              -30,
+              34
+            ],
+            "floors": 2,
+            "use": "ancillary",
+            "label": "Existing low-rise block (sales / club)"
+          }
+        ],
+        "ref": [
+          28.3936116,
+          77.0357175
+        ]
+      },
+      "underConstruction": true,
+      "floors": 25,
+      "floorsLabel": "25 floors (planned)",
+      "ftf": 3.15,
+      "facts": {
+        "Towers": "6 (+1 for small units) per HARERA",
+        "Floors": "25 (planned)",
+        "Units": "744 per HARERA; 630 per NoBroker",
+        "Land": "7.4583 acres (licence 16/2019)",
+        "Status": "Under construction — HARERA completion 31.12.2027",
+        "RERA": "GGM/376/108/2019/70"
+      },
+      "coordNote": "The brief's table and the Google Maps link differ by about 60 m; both fall on the same 7.5-acre site. The table coordinate is used.",
+      "notes": [
+        "Satellite imagery shows the site at basement-excavation stage, so the towers are not modelled: their positions are not published. The site boundary (OSM, 7.55 acres) matches the licence area."
+      ],
+      "sources": [
+        {
+          "label": "HARERA project",
+          "url": "https://haryanarera.gov.in/view_project/project_preview_open/777"
+        },
+        {
+          "label": "NoBroker",
+          "url": "https://www.nobroker.in/tulip-yellow-sector-69-gurugram_gurgaon-prjt-8a9fb9827fa102b2017fa16db01c47ff"
+        },
+        {
+          "label": "Houssed",
+          "url": "https://houssed.com/gurgaon/tulip-infratech/tulip-yellow-4447"
+        }
+      ]
+    },
+    {
+      "id": "tulip-leaf",
+      "name": "Tulip Leaf",
+      "developer": "Tulip Infratech",
+      "sector": "69",
+      "kind": "residential",
+      "pin": [
+        28.3967958,
+        77.031315
+      ],
+      "compound": null,
+      "towers": {
+        "traced": [
+          {
+            "rect": [
+              70,
+              111,
+              -63.5,
+              -12.5
+            ],
+            "label": "Tower"
+          }
+        ],
+        "ref": [
+          28.3967958,
+          77.031315
+        ]
+      },
+      "floors": 20,
+      "floorsLabel": "20 floors",
+      "ftf": 3.15,
+      "facts": {
+        "Towers": "1",
+        "Floors": "20",
+        "Units": "80",
+        "Land": "5.45 acres (may be a shared site figure)",
+        "Status": "Ready; Mar 2023",
+        "RERA": "18 of 2019 (01.04.2019)"
+      },
+      "notes": [
+        "Footprint traced from satellite imagery (±5 m)."
+      ],
+      "sources": [
+        {
+          "label": "Houssed",
+          "url": "https://houssed.com/gurgaon/tulip-infratech/tulip-leaf-4443"
+        },
+        {
+          "label": "AddressOfChoice",
+          "url": "https://www.addressofchoice.com/tulip-leaf-sector-69-gurgaon-p62337"
+        }
+      ]
+    },
+    {
+      "id": "tulip-orange",
+      "name": "Tulip Orange",
+      "developer": "Tulip Infratech",
+      "sector": "70",
+      "kind": "residential",
+      "pin": [
+        28.3959454,
+        77.0294712
+      ],
+      "compound": {
+        "osm": "r3730288"
+      },
+      "towers": {
+        "osm": "inside",
+        "minArea": 250
+      },
+      "floors": 11,
+      "floorsLabel": "11 floors",
+      "ftf": 3.15,
+      "facts": {
+        "Towers": "8 (Square Yards) or 11 (Houssed)",
+        "Floors": "11",
+        "Units": "440",
+        "Land": "5.5 acres",
+        "Status": "Ready; Mar 2014"
+      },
+      "coordNote": "Verified: the coordinate falls on a tower inside OSM's 'Orange' compound (Block A3, Sector 70).",
+      "sources": [
+        {
+          "label": "Square Yards",
+          "url": "https://squareyards.com/gurgaon-residential-property/tulip-orange/198/project"
+        },
+        {
+          "label": "Houssed",
+          "url": "https://houssed.com/gurgaon/tulip-infratech/tulip-orange-130773"
+        }
+      ]
+    },
+    {
+      "id": "tulip-ivory",
+      "name": "Tulip Ivory",
+      "developer": "Tulip Infratech",
+      "sector": "70",
+      "kind": "residential",
+      "pin": [
+        28.3938638,
+        77.0287611
+      ],
+      "compound": {
+        "osm": "r3730302"
+      },
+      "towers": {
+        "osm": "inside",
+        "minArea": 300
+      },
+      "floors": 11,
+      "floorsLabel": "11 floors",
+      "ftf": 3.15,
+      "facts": {
+        "Towers": "6",
+        "Floors": "11 (one source says 12)",
+        "Units": "360",
+        "Land": "11 acres",
+        "Status": "Ready; Apr 2014"
+      },
+      "notes": [
+        "The six towers are mapped in OSM as two joined rows. The row houses on the 24 m road are not mapped as buildings and are not modelled."
+      ],
+      "sources": [
+        {
+          "label": "Square Yards",
+          "url": "https://www.squareyards.com/gurgaon-residential-property/tulip-ivory/202/project"
+        },
+        {
+          "label": "Houssed",
+          "url": "https://houssed.com/gurgaon/tulip-infratech/tulip-ivory-130767"
+        }
+      ]
+    },
+    {
+      "id": "pyramid-fusion-homes",
+      "name": "Pyramid Fusion Homes",
+      "developer": "Pyramid Infratech",
+      "sector": "70A",
+      "kind": "residential",
+      "pin": [
+        28.3852172,
+        77.0217045
+      ],
+      "compound": {
+        "rect": [
+          -23,
+          108,
+          -84,
+          52
+        ],
+        "ref": [
+          28.3852172,
+          77.0217045
+        ]
+      },
+      "towers": {
+        "traced": [
+          {
+            "rect": [
+              0,
+              36,
+              -89.5,
+              -63.5
+            ]
+          },
+          {
+            "rect": [
+              0,
+              36,
+              -61,
+              -28.5
+            ]
+          },
+          {
+            "rect": [
+              0,
+              36,
+              -26,
+              -1
+            ]
+          },
+          {
+            "rect": [
+              -36,
+              0,
+              2.5,
+              46.5
+            ]
+          },
+          {
+            "rect": [
+              1,
+              36,
+              5.5,
+              49
+            ]
+          },
+          {
+            "rect": [
+              39,
+              69,
+              -64.5,
+              -19.5
+            ]
+          },
+          {
+            "rect": [
+              70,
+              100,
+              -66,
+              -19.5
+            ]
+          }
+        ],
+        "ref": [
+          28.3852172,
+          77.0217045
+        ]
+      },
+      "floors": 15,
+      "floorsLabel": "15 floors",
+      "ftf": 3.0,
+      "facts": {
+        "Towers": "7",
+        "Floors": "15",
+        "Units": "791 (HARERA table); 738 (Square Yards)",
+        "Land": "5.11875 acres (licence 84/2018)",
+        "Status": "Ready; HARERA completion 16.05.2023",
+        "RERA": "GGM/316/48/2019/10",
+        "Scheme": "Affordable housing"
+      },
+      "coordNote": "Verified: the coordinate falls on the tower group in Sector 70A.",
+      "notes": [
+        "Not mapped in OSM. The seven footprints were traced from satellite imagery as rectangles (±8 m)."
+      ],
+      "sources": [
+        {
+          "label": "HARERA project",
+          "url": "https://haryanarera.gov.in/view_project/project_preview_open/402"
+        },
+        {
+          "label": "Square Yards",
+          "url": "https://www.squareyards.com/gurgaon-residential-property/pyramid-fusion-homes/10747/project"
+        },
+        {
+          "label": "Houssed",
+          "url": "https://houssed.com/gurgaon/pyramid-infratech/pyramid-fusion-homes-4383"
+        }
+      ]
+    },
+    {
+      "id": "good-earth-sixty-9",
+      "name": "Good Earth Sixty 9",
+      "developer": "Sirur Developers LLP (HARERA)",
+      "sector": "69",
+      "kind": "commercial",
+      "pin": [
+        28.3910818,
+        77.031389
+      ],
+      "compound": null,
+      "towers": {
+        "osmPolygonAsBuilding": "w1551937600",
+        "floors": 4,
+        "approx": true,
+        "label": "Retail block"
+      },
+      "floors": 4,
+      "floorsLabel": "height not published",
+      "ftf": 4.5,
+      "facts": {
+        "Type": "Commercial colony (HARERA), not a housing society",
+        "Land": "2 acres (licence 132/2008)",
+        "Status": "Built and trading (Westside); HARERA projected completion 30.06.2024",
+        "RERA": "Application RERA-GRG-PROJ-1276-2023"
+      },
+      "coordNote": "Listed in the brief as a residential society; HARERA records it as a commercial colony, and imagery shows a single retail building.",
+      "notes": [
+        "The footprint is OSM's 'Good Earth Sixty 9' outline (6,688 m²). No height is published, so it is drawn as a 4-storey massing and marked approximate."
+      ],
+      "sources": [
+        {
+          "label": "HARERA order",
+          "url": "https://haryanarera.gov.in/view_project/viewOrderPdf/Mzg0Nw=="
+        }
+      ]
+    },
+    {
+      "id": "gpl-eden-heights",
+      "name": "GPL Eden Heights",
+      "developer": "GPL",
+      "sector": "70",
+      "kind": "residential",
+      "pin": [
+        28.3928213,
+        77.0238357
+      ],
+      "marker": "compound",
+      "compound": {
+        "osm": "r3730301"
+      },
+      "towers": {
+        "osm": "inside",
+        "minArea": 300
+      },
+      "floors": 16,
+      "floorsLabel": "16 floors",
+      "ftf": 3.15,
+      "facts": {
+        "Towers": "9 (blocks A–I, plus M1, M2)",
+        "Floors": "16",
+        "Units": "582",
+        "Land": "11 acres",
+        "Status": "Ready since Aug 2014"
+      },
+      "coordNote": "Corrected. The brief's coordinate falls on vacant land next to 'Unitech Crestview'. The towers stand about 180 m west, inside OSM's 'Eden Heights' polygon (11.2 acres, which matches the 11-acre figure); the marker uses that polygon.",
+      "sources": [
+        {
+          "label": "Square Yards",
+          "url": "https://www.squareyards.com/gurgaon-residential-property/gpl-eden-heights/193/project"
+        },
+        {
+          "label": "Houssed",
+          "url": "https://houssed.com/gurgaon/gpl/gpl-eden-heights-158527"
+        }
+      ]
+    },
+    {
+      "id": "pareena-micasa",
+      "name": "Pareena Micasa",
+      "developer": "Pareena",
+      "sector": "68",
+      "kind": "residential",
+      "pin": [
+        28.3883842,
+        77.0423162
+      ],
+      "compound": null,
+      "towers": {
+        "traced": [
+          {
+            "rect": [
+              4,
+              41,
+              6.4,
+              32.6
+            ],
+            "floors": 34
+          },
+          {
+            "rect": [
+              42,
+              91,
+              -3,
+              18
+            ],
+            "floors": 26
+          },
+          {
+            "rect": [
+              86,
+              115,
+              40,
+              94
+            ],
+            "floors": 34
+          },
+          {
+            "rect": [
+              22,
+              62,
+              49,
+              94
+            ],
+            "floors": 8,
+            "use": "ancillary",
+            "approxFloors": true,
+            "label": "Low-rise block"
+          },
+          {
+            "rect": [
+              -52,
+              -9,
+              9,
+              47
+            ],
+            "floors": 8,
+            "use": "ancillary",
+            "approxFloors": true,
+            "label": "Low-rise block"
+          }
+        ],
+        "ref": [
+          28.38835,
+          77.04165
+        ]
+      },
+      "floors": 34,
+      "floorsLabel": "2B + 1P + 34 / 26 / 25",
+      "ftf": 3.15,
+      "facts": {
+        "Towers": "8 (HARERA / Houssed) or 7 (Housiey)",
+        "Floors": "2B + 1P + 34 / 26 / 25",
+        "Units": "1,120 homes + 16 shops",
+        "Land": "13.48 acres licensed; 12.25 registered",
+        "Status": "Registration extended to 30.12.2023; target Dec 2025",
+        "RERA": "RC/REP/HARERA/GGM/2017/99"
+      },
+      "notes": [
+        "Not mapped in OSM. Tower masses were traced from oblique satellite imagery (±10 m). Three main towers read clearly; two low-rise blocks are drawn at 8 storeys, which is approximate. Per-tower floor allocation is not published: the tallest-reading towers are drawn at 34 floors and the third at 26."
+      ],
+      "sources": [
+        {
+          "label": "HARERA corrigendum",
+          "url": "https://haryanarera.gov.in/assistancecontrol/view_corrigendum/NDA5"
+        },
+        {
+          "label": "Houssed",
+          "url": "https://houssed.com/gurgaon/pareena-builders/pareena-micasa-4579"
+        },
+        {
+          "label": "Housiey",
+          "url": "https://housiey.com/projects/pareena-micasa"
+        }
+      ]
+    },
+    {
+      "id": "udit",
+      "name": "UDIT",
+      "fullName": "University of Design, Innovation & Technology",
+      "developer": "Formerly IIAD (Indian Institute of Art & Design)",
+      "sector": "68",
+      "kind": "institution",
+      "pin": [
+        28.3873252,
+        77.0343924
+      ],
+      "compound": {
+        "rect": [
+          -100,
+          170,
+          -58.5,
+          106.5
+        ],
+        "ref": [
+          28.3866,
+          77.035
+        ]
+      },
+      "towers": {
+        "traced": [
+          {
+            "poly": [
+              [
+                39,
+                14.5
+              ],
+              [
+                81,
+                -17.5
+              ],
+              [
+                130,
+                -12.5
+              ],
+              [
+                166,
+                -8.5
+              ],
+              [
+                168,
+                10.5
+              ],
+              [
+                115,
+                77.5
+              ],
+              [
+                85,
+                61.5
+              ],
+              [
+                40,
+                32.5
+              ]
+            ],
+            "floors": 5,
+            "approxFloors": true,
+            "label": "Campus building"
+          }
+        ],
+        "ref": [
+          28.3866,
+          77.035
+        ]
+      },
+      "floors": 5,
+      "floorsLabel": "height not published",
+      "ftf": 4.2,
+      "facts": {
+        "Type": "University (Haryana Act, Mar 2026)",
+        "Campus": "5 acres",
+        "Built-up": "over 250,000 sq ft (search-index text only)"
+      },
+      "coordNote": "The coordinate is the campus gate on the main road; the building stands about 150 m south-east of it.",
+      "notes": [
+        "Footprint traced from satellite imagery (±8 m). No height is published, so it is drawn at 5 storeys and marked approximate."
+      ],
+      "sources": [
+        {
+          "label": "udit.edu.in",
+          "url": "https://www.udit.edu.in/about-us/"
+        }
+      ]
+    }
+  ],
+  "roadLabels": [
+    {
+      "name": "Southern Peripheral Road (SPR)",
+      "near": [
+        28.4006,
+        77.0345
+      ],
+      "classes": [
+        "s",
+        "p",
+        "t"
+      ],
+      "note": "named from Google Maps"
+    },
+    {
+      "name": "60 m road",
+      "near": [
+        28.3925,
+        77.031
+      ],
+      "classes": [
+        "s",
+        "p",
+        "t",
+        "r"
+      ],
+      "note": "named from Google Maps"
+    },
+    {
+      "name": "Sector 68/69 road · site frontage",
+      "near": [
+        28.3882,
+        77.0395
+      ],
+      "classes": [
+        "s",
+        "p",
+        "t",
+        "r"
+      ]
+    },
+    {
+      "name": "Darbaripur Rd",
+      "near": [
+        28.3946,
+        77.026
+      ],
+      "classes": [
+        "r",
+        "s",
+        "u"
+      ],
+      "note": "named from Google Maps"
+    },
+    {
+      "osmName": "Sohna Road",
+      "name": "Sohna Road · NH-248A"
+    },
+    {
+      "osmName": "Golf Course Extension Road",
+      "name": "Golf Course Extension Road"
+    },
+    {
+      "osmName": "Dwarka Expressway",
+      "name": "Dwarka Expressway · NH-248BB"
+    },
+    {
+      "osmName": "Delhi-Gurugram Expressway",
+      "name": "NH-48"
+    }
+  ]
+}

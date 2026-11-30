@@ -46,6 +46,35 @@ export function useSceneTextures(): SceneTextures {
   }, [t]);
 }
 
+const SURFACE_URLS = {
+  grassMap: "/textures/cc0/grass-diff.webp",
+  grassNormal: "/textures/cc0/grass-nor.webp",
+  grassRough: "/textures/cc0/grass-rough.webp",
+};
+export type SurfaceTextures = Record<keyof typeof SURFACE_URLS, THREE.Texture>;
+
+/**
+ * Photo-scanned grass for the planting beds (Poly Haven, CC0), tiled at its
+ * real 2 m against the beds' 6 m UV unit and tinted to the renders' green.
+ * (The court is stone paving drawn to the renders; see facadeAtlas.)
+ */
+export function useSurfaceTextures(): SurfaceTextures {
+  const t = useTexture(SURFACE_URLS) as unknown as SurfaceTextures;
+  return useMemo(() => {
+    for (const [k, tex] of Object.entries(t) as [keyof SurfaceTextures, THREE.Texture][]) {
+      // colour maps are sRGB; normal and roughness are data
+      tex.colorSpace = k.endsWith("Map") ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.anisotropy = 8;
+      const unit = 6 / 2.0;
+      tex.repeat.set(unit, unit);
+      tex.needsUpdate = true;
+    }
+    return t;
+  }, [t]);
+}
+
 export const FACADE_KEYS = ["facadeA", "facadeB", "facadeC"] as const;
 
 /** Stable per-plot facade choice, so a terrace isn't 39 copies of one elevation. */

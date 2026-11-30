@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 
 /**
  * `STATIC_EXPORT=1 next build` writes a self-contained static site to `out/`
- * that any file host can serve (S3, Netlify, Nginx, cPanel). Every route here is
- * already prerendered, so nothing is lost — except the image optimiser, which
- * needs a server; the renders are pre-sized WebP, so they ship as they are.
+ * that any file host can serve (S3, Netlify, Nginx, cPanel). The tour is a
+ * client-side WebGL page that fetches /data/district.json, so nothing needs a
+ * server — the image optimiser is switched off because it would.
  */
 const staticExport = process.env.STATIC_EXPORT === "1";
 
@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   turbopack: { root: __dirname },
   ...(staticExport && {
     output: "export",
-    // `/residential` -> `/residential/index.html`, so plain file hosts resolve it
+    // routes become `<route>/index.html`, so plain file hosts resolve them
     trailingSlash: true,
     images: { unoptimized: true },
   }),
