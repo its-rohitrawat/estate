@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
-import Header from "@/components/site/Header";
-import Footer from "@/components/site/Footer";
-import { SITE } from "@/lib/site";
+import { Familjen_Grotesk, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-const display = Cormorant_Garamond({
+const display = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: "400",
   style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
 
-const sans = Inter({
+const sans = Familjen_Grotesk({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -22,14 +20,14 @@ const sans = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.aarize.in"),
   title: {
-    default: "Aarize Group — Crafting beyond the expected",
-    template: "%s · Aarize Group",
+    default: "Aarize South Drive · 3D tour · Sector 69, Gurugram",
+    template: "%s · Aarize South Drive",
   },
   description:
-    "Aarize Group develops elite residential, commercial, retail and township real estate across Gurugram, the Dwarka Expressway and Karnal. Shaping the way for over 40 years.",
+    "3D tour of Aarize South Drive, Sector 69, Gurugram: the 41 SCO plots from the architect's site plan, the neighbouring societies, the road network and 3, 5 and 8 km catchment rings.",
   openGraph: {
     type: "website",
-    siteName: SITE.name,
+    siteName: "Aarize Group",
     images: ["/renders/aerial-day.webp"],
   },
   robots: { index: true, follow: true },
@@ -40,23 +38,8 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
-      <head>
-        {/* Scroll reveals start at opacity 0; without scripting nothing would ever
-            un-hide them, so opt out entirely in that case. */}
-        <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-      </head>
       <body>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-bronze focus:px-4 focus:py-2 focus:text-ink"
-        >
-          Skip to content
-        </a>
-        <Header />
         <main id="main">{children}</main>
-        <Footer />
       </body>
     </html>
   );

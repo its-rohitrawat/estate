@@ -1,0 +1,36 @@
+{
+ "note": "Models supplied for the tour; generic stand-ins, not surveys of the real buildings or trees.",
+ "trees": {
+  "walnut": {
+   "tris": 10344,
+   "height": 14.07,
+   "radius": 7.97
+  },
+  "sonneratia": {
+   "tris": 10408,
+   "height": 10.71,
+   "radius": 6.26
+  },
+  "broadleaf": {
+   "tris": 13448,
+   "height": 12.76,
+   "radius": 5.37
+  }
+ },
+ "bush": {
+  "url": "/models/bush/bush.fbx"
+ },
+ "tower": {
+  "tris": 13218,
+  "min": [
+   -9.974,
+   0.339,
+   -9.941
+  ],
+  "max": [
+   9.974,
+   58.336,
+   9.974
+  ]
+ }
+}

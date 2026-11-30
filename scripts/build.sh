@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Produce a deployable static build of the site.
+# Produce a deployable static build of the virtual tour.
 #
 #   ./scripts/build.sh           -> dist/  and  aarize-web-<date>.zip
 #   ./scripts/build.sh --no-zip  -> dist/ only
@@ -18,14 +18,15 @@ STATIC_EXPORT=1 npx next build
 # Next always exports to out/; ship it as dist/
 mv out dist
 
-# sanity: every route should have landed as a file
+# sanity: the tour page and everything it fetches should have landed as files
 missing=0
-for route in index.html residential/index.html commercial/south-drive/index.html \
-             retail/thetessoro/index.html township/karnelya/index.html \
-             contact/index.html 404.html sitemap.xml robots.txt; do
+for route in index.html data/district.json data/ground.webp renders/aerial-day.webp \
+             env/sky.webp env/sky-light.hdr textures/cc0/ground-detail.webp \
+             models/tower.glb models/tree-walnut.glb models/bush/bush.fbx \
+             404.html sitemap.xml robots.txt; do
   if [[ ! -f "dist/$route" ]]; then echo "  missing: $route"; missing=1; fi
 done
-[[ -d dist/textures && -d dist/renders ]] || { echo "  missing: textures or renders"; missing=1; }
+[[ -d dist/textures ]] || { echo "  missing: textures"; missing=1; }
 if [[ $missing -ne 0 ]]; then echo "✗ Build incomplete"; exit 1; fi
 
 pages=$(find dist -name '*.html' | wc -l | tr -d ' ')
